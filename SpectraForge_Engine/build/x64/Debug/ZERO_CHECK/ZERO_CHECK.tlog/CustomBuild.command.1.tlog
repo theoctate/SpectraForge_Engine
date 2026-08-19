@@ -1,0 +1,10 @@
+^E:\CODING\SPECTRAFORGE_ENGINE\BUILD\CMAKEFILES\D35123408546E381D75F014703E95D0C\GENERATE.STAMP.RULE
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SE:/coding/SpectraForge_Engine -BE:/coding/SpectraForge_Engine/build --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file E:/coding/SpectraForge_Engine/build/SpectraForge_Engine.slnx
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

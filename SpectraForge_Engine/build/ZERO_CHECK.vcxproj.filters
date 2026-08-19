@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="18.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="E:\coding\SpectraForge_Engine\build\CMakeFiles\d35123408546e381d75f014703e95d0c\generate.stamp.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{E214C6A7-7000-3F58-A551-4BFA187C039E}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

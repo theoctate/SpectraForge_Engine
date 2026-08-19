@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"E:/coding/SpectraForge_Engine/build/cmake_install.cmake"
+	],
+	"Parallel" : false
+}
