@@ -31,7 +31,7 @@ int main() {
   if (glewInit() != GLEW_OK)
     return -1;
 
-  // 3. Setup Dear ImGui
+  // 3. Setup ImGui
   IMGUI_CHECKVERSION();
   ImGui::CreateContext();
   ImGuiIO &io = ImGui::GetIO();
@@ -40,7 +40,7 @@ int main() {
   ImGui_ImplGlfw_InitForOpenGL(window, true);
   ImGui_ImplOpenGL3_Init("#version 330");
 
-  // --- SPECTRAFORGE LUXURY STYLE ---
+  // --- SPECTRAFORGE STYLING---
   ImGuiStyle &style = ImGui::GetStyle();
   style.WindowRounding = 10.0f;
   style.FrameRounding = 6.0f;
@@ -48,7 +48,7 @@ int main() {
   colors[ImGuiCol_WindowBg] = ImVec4(0.04f, 0.03f, 0.07f, 0.95f);
   colors[ImGuiCol_Header] = ImVec4(0.45f, 0.25f, 0.85f, 0.5f);
 
-  // 4. Define 3D Geometry (A simple Triangle)
+  // 4. 3D Geometry (A simple Triangle)
   float vertices[] = {-0.5f, -0.5f, 0.0f, 0.5f, -0.5f, 0.0f, 0.0f, 0.5f, 0.0f};
   unsigned int VBO, VAO;
   glGenVertexArrays(1, &VAO);
@@ -59,7 +59,7 @@ int main() {
   glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void *)0);
   glEnableVertexAttribArray(0);
 
-  // 5. Instantiate OOP Shaders
+  // 5. OOP shader 
   PBRShader pbrMaterial;
   GlitchShader glitchMaterial;
 
@@ -69,7 +69,7 @@ int main() {
   // Set up our Polymorphic Pointer
   BaseShader *currentShader = &pbrMaterial;
 
-  // 6. Main Render Loop
+  // 6. Asli render loop
   while (!glfwWindowShouldClose(window)) {
     glfwPollEvents();
 
@@ -78,7 +78,7 @@ int main() {
     ImGui_ImplGlfw_NewFrame();
     ImGui::NewFrame();
 
-    // Clear Screen to Midnight Black
+    // clear the screen 
     glClearColor(0.04f, 0.03f, 0.07f, 1.0f);
     glClear(GL_COLOR_BUFFER_BIT);
 
@@ -121,7 +121,7 @@ int main() {
     glfwSwapBuffers(window);
   }
 
-  // 
+  // Cleanup
   ImGui_ImplOpenGL3_Shutdown();
   ImGui_ImplGlfw_Shutdown();
   ImGui::DestroyContext();
