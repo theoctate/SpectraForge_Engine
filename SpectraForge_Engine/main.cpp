@@ -5,12 +5,11 @@
 #include <imgui_impl_opengl3.h>
 #include <iostream>
 
-// Include your OOP Shader Classes
 #include "shaders/Glitch.h"
 #include "shaders/PBR.h"
 
-int main() {
-  // 1. Initialize GLFW & Window
+int main()
+{
   if (!glfwInit())
     return -1;
   glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
@@ -19,19 +18,18 @@ int main() {
 
   GLFWwindow *window =
       glfwCreateWindow(1280, 720, "SpectraForge Engine", nullptr, nullptr);
-  if (!window) {
+  if (!window)
+  {
     glfwTerminate();
     return -1;
   }
   glfwMakeContextCurrent(window);
-  glfwSwapInterval(1); // VSync
+  glfwSwapInterval(1);
 
-  // 2. Initialize GLEW
   glewExperimental = GL_TRUE;
   if (glewInit() != GLEW_OK)
     return -1;
 
-  // 3. Setup ImGui
   IMGUI_CHECKVERSION();
   ImGui::CreateContext();
   ImGuiIO &io = ImGui::GetIO();
@@ -40,7 +38,6 @@ int main() {
   ImGui_ImplGlfw_InitForOpenGL(window, true);
   ImGui_ImplOpenGL3_Init("#version 330");
 
-  // --- SPECTRAFORGE STYLING---
   ImGuiStyle &style = ImGui::GetStyle();
   style.WindowRounding = 10.0f;
   style.FrameRounding = 6.0f;
@@ -48,7 +45,6 @@ int main() {
   colors[ImGuiCol_WindowBg] = ImVec4(0.04f, 0.03f, 0.07f, 0.95f);
   colors[ImGuiCol_Header] = ImVec4(0.45f, 0.25f, 0.85f, 0.5f);
 
-  // 4. 3D Geometry (A simple Triangle)
   float vertices[] = {-0.5f, -0.5f, 0.0f, 0.5f, -0.5f, 0.0f, 0.0f, 0.5f, 0.0f};
   unsigned int VBO, VAO;
   glGenVertexArrays(1, &VAO);
@@ -59,30 +55,23 @@ int main() {
   glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void *)0);
   glEnableVertexAttribArray(0);
 
-  // 5. OOP shader 
   PBRShader pbrMaterial;
   GlitchShader glitchMaterial;
 
   pbrMaterial.CompileAndUse();
   glitchMaterial.CompileAndUse();
 
-  // Set up our Polymorphic Pointer
   BaseShader *currentShader = &pbrMaterial;
-
-  // 6. Asli render loop
-  while (!glfwWindowShouldClose(window)) {
+  while (!glfwWindowShouldClose(window))
+  {
     glfwPollEvents();
-
-    // Start ImGui Frame
     ImGui_ImplOpenGL3_NewFrame();
     ImGui_ImplGlfw_NewFrame();
     ImGui::NewFrame();
 
-    // clear the screen 
     glClearColor(0.04f, 0.03f, 0.07f, 1.0f);
     glClear(GL_COLOR_BUFFER_BIT);
 
-    // --- SPECTRAFORGE UI ---
     ImGui::Begin("SpectraForge Architect");
     ImGui::Text("Active Core: %s", currentShader->GetName().c_str());
     ImGui::Separator();
@@ -94,34 +83,32 @@ int main() {
       currentShader = &glitchMaterial;
 
     ImGui::Spacing();
-
-    // Dynamically show sliders based on the active class
-    if (currentShader->GetName() == "Spectra PBR") {
+    if (currentShader->GetName() == "Spectra PBR")
+    {
       float r = pbrMaterial.GetRoughness();
       if (ImGui::SliderFloat("Roughness", &r, 0.0f, 1.0f))
         pbrMaterial.SetRoughness(r);
-    } else {
+    }
+    else
+    {
       float i = glitchMaterial.GetIntensity();
       if (ImGui::SliderFloat("Glitch Sync", &i, 0.0f, 0.5f))
         glitchMaterial.SetIntensity(i);
     }
     ImGui::End();
 
-    // --- POLYMORPHIC YAP CALL ---
     currentShader->Bind();
     currentShader->UpdateUniforms();
 
     glBindVertexArray(VAO);
     glDrawArrays(GL_TRIANGLES, 0, 3);
 
-    // Render UI yap over 3D graphics
     ImGui::Render();
     ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
 
     glfwSwapBuffers(window);
   }
 
-  // Cleanup
   ImGui_ImplOpenGL3_Shutdown();
   ImGui_ImplGlfw_Shutdown();
   ImGui::DestroyContext();
@@ -130,3 +117,5 @@ int main() {
 
   return 0;
 }
+
+// USED AI(Gemini, Claude) UNDERSTAND THE HEADER FILES AND LEARN HOW TO IMPLEMENT THEM.
